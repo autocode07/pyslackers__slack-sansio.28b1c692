@@ -72,8 +72,12 @@ class SlackAPI(abc.SlackAPI):
             dictionary of slack API response data
 
         """
-        url, body, headers = sansio.prepare_request(url=url, data=data, headers=headers,
-                                                    global_headers=self._headers, token=self._token)
+        if data is None:
+            data = {}
+        if headers is None:
+            headers = {}
+    
+        url, body, headers = sansio.prepare_request(url, data, headers)
         return self._make_query(url, body, headers)
 
     def iter(self, url, data=None, headers=None, *, limit=200, iterkey=None, itermode=None, minimum_time=None):
