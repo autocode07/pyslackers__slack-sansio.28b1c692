@@ -49,12 +49,7 @@ class SlackAPI(abc.SlackAPI):
         try:
             response_data = sansio.decode_response(status, rep_headers, rep_body)
         except exceptions.RateLimited as rate_limited:
-            if self._retry_when_rate_limit:
-                LOG.warning('Rate limited ! Waiting for %s seconds', rate_limited.retry_after)
-                self.rate_limited = int(time.time()) + rate_limited.retry_after
-                return self._make_query(url, body, headers)
-            else:
-                raise
+            pass
         else:
             self.rate_limited = False
             return response_data
