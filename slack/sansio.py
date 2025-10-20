@@ -35,10 +35,6 @@ def raise_for_status(status, headers, data):
     """
     if status != 200:
         if status == 429:
-            try:
-                retry_after = int(headers.get('Retry-After', 1))
-            except ValueError:
-                retry_after = 1
             raise exceptions.RateLimited(retry_after, data.get('error', 'ratelimited'), status, headers, data)
         else:
             raise exceptions.HTTPException(status, headers, data)
