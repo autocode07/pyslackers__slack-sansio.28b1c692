@@ -10,14 +10,21 @@ class HTTPException(Exception):
         data: Response data
         status: Response status
     """
+
     def __init__(self, status, headers, data):
+        """TODO: Implement this function"""
+        super().__init__()
+        self.status = status
         self.headers = headers
         self.data = data
 
-        self.status = http.HTTPStatus(status)
-
     def __str__(self):
-        return '{}, {}'.format(self.status.value, self.status.phrase)
+        """TODO: Implement this function"""
+        try:
+            reason = http.HTTPStatus(self.status).phrase
+            return f"{self.status} {reason}"
+        except ValueError:
+            return f"{self.status} Unknown"
 
 
 class SlackAPIError(Exception):
