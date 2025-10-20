@@ -8,7 +8,7 @@ from .. import sansio, exceptions, events, methods
 LOG = logging.getLogger(__name__)
 
 
-class SlackAPI(abc.ABC):
+class SlackAPI():
     """
     :py:term:`abstract base class` abstracting the HTTP library used to call Slack API. Built with the functions of
     :mod:`slack.sansio`.
